@@ -1,0 +1,22 @@
+import json
+
+def lambda_handler(event, context):
+
+    print("EVENT:", json.dumps(event))
+
+    claims = {}
+
+    if 'requestContext' in event:
+        claims = event.get('requestContext', {}) \
+                      .get('authorizer', {}) \
+                      .get('claims', {})
+
+    email = claims.get('email', 'UNKNOWN_USER')
+
+    return {
+        "statusCode": 200,
+        "body": json.dumps({
+            "message": "Auth success",
+            "user": email
+        })
+    }
